@@ -55,6 +55,16 @@ describe('pull-rss', () => {
       // assert
       assert.deepStrictEqual(actual, rssTitles)
     })
+
+    it('parses titles of re-released betas', () => {
+      // act
+      const actual = parseTitles(['macOS 27.0 beta 3 v.2 (26A5378n)'])
+
+      // assert
+      assert.deepStrictEqual(actual, [
+        { os: 'macOS', codename: null, version: '27.0', cycle: 'beta 3', build: '26A5378n' }
+      ])
+    })
   })
 
   describe('#getRssTitles()', () => {
