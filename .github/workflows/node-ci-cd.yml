@@ -24,10 +24,10 @@ jobs:
         node-version: [22, 24]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -47,7 +47,7 @@ jobs:
       changed: ${{ steps.check_package_json.outputs.changed }}
       
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
 
@@ -65,14 +65,18 @@ jobs:
       github.event.inputs.force-publish == 'true'
     needs: [build, check_version_changed]
     runs-on: ubuntu-latest
+    # npm trusted publishing authenticates with the OIDC token, so no npm secret is needed.
+    permissions:
+      id-token: write
+      contents: read
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Read .nvmrc
         run: echo NVMRC=`cat .nvmrc` >> $GITHUB_ENV
 
       - name: Use Node.js ${{ env.NVMRC }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NVMRC }}
           registry-url: https://registry.npmjs.org/
@@ -80,8 +84,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: cd dist/src && npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
 
   publish-gpr:
     if: >-
@@ -90,13 +92,13 @@ jobs:
     needs: [build, check_version_changed]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Read .nvmrc
         run: echo NVMRC=`cat .nvmrc` >> $GITHUB_ENV
 
       - name: Use Node.js ${{ env.NVMRC }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NVMRC }}
           registry-url: https://npm.pkg.github.com/
