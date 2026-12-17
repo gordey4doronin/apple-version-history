@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.APPLE_REPO_GITHUB_TOKEN }}
 
@@ -20,7 +20,7 @@ jobs:
         run: echo NVMRC=`cat .nvmrc` >> $GITHUB_ENV
 
       - name: Use Node.js ${{ env.NVMRC }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NVMRC }}
 
