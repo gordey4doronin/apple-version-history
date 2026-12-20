@@ -34,3 +34,9 @@ jobs:
       - run: git diff --staged --quiet || npm version patch -f -m '%s Automated versions update'
       - run: git push
       - run: git push --tags
+
+      # Alerts when the job fails, or when it stops running at all.
+      - if: always()
+        run: curl -fsS -m 10 --retry 3 "$HEALTHCHECK_URL/${{ job.status == 'success' && '0' || 'fail' }}"
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
