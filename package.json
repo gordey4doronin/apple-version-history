@@ -31,6 +31,6 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "node-test-mocha-reporter": "^1.0.0",
-    "typescript": "^5.0.3"
+    "typescript": "^7.0.2"
   }
 }
